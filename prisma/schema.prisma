@@ -18,6 +18,11 @@ enum Role {
   ADMIN
 }
 
+enum ProviderType {
+  INDIVIDUAL
+  GROUP
+}
+
 model User {
   id             Int      @id @default(autoincrement())
   fullName       String
@@ -60,8 +65,10 @@ model FreelancerProfile {
   longitude       Decimal?
   rating          Float    @default(0.0)
   totalReviews    Int      @default(0)
-  isVerified      Boolean  @default(false)
-  createdAt       DateTime @default(now())
+  isVerified      Boolean      @default(false)
+  providerType    ProviderType @default(INDIVIDUAL)
+  teamSize        Int?         @default(1)
+  createdAt       DateTime     @default(now())
 
   certifications Certification[]
   education      Education[]
